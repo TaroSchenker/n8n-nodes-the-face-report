@@ -1,0 +1,13 @@
+{
+  "node": "n8n-nodes-the-face-report.theFaceReport",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["Utility", "Marketing & Content"],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://thefacereport.com/developers"
+      }
+    ]
+  }
+}

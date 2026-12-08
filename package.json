@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-the-face-report",
+  "version": "1.0.0",
+  "description": "n8n community node for The Face Report public face shape style recommendation and statistics API",
+  "keywords": [
+    "n8n-community-node-package",
+    "face-shape",
+    "eyewear",
+    "style",
+    "the-face-report"
+  ],
+  "license": "MIT",
+  "homepage": "https://thefacereport.com/developers",
+  "author": {
+    "name": "The Face Report",
+    "email": "contact@thefacereport.com",
+    "url": "https://thefacereport.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TaroSchenker/n8n-nodes-the-face-report.git"
+  },
+  "main": "dist/nodes/TheFaceReport/TheFaceReport.node.js",
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/TheFaceReport/TheFaceReport.node.js"
+    ]
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc && node scripts/copy-assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/TheFaceReport.node.test.mjs",
+    "test:live": "npm run build && TFR_LIVE_TEST=1 node --test test/TheFaceReport.node.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.7.2"
+  },
+  "bugs": {
+    "url": "https://github.com/TaroSchenker/n8n-nodes-the-face-report/issues"
+  }
+}
