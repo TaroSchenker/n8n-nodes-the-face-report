@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-the-face-report",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n community node for The Face Report public face shape style recommendation and statistics API",
   "keywords": [
     "n8n-community-node-package",
@@ -48,5 +48,8 @@
   },
   "bugs": {
     "url": "https://github.com/TaroSchenker/n8n-nodes-the-face-report/issues"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
   }
 }

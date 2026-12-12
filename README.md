@@ -36,7 +36,7 @@ npm run test:live   # Also verifies live production responses from thefacereport
 To list `n8n-nodes-the-face-report` on `n8n.io/integrations`:
 
 1. **Create Public GitHub Repository:**
-   - Create a dedicated public repository (for example `https://github.com/knownbyone/n8n-nodes-the-face-report`) and copy the contents of this folder to the repository root.
+   - Create a dedicated public repository (for example `https://github.com/TaroSchenker/n8n-nodes-the-face-report`) and copy the contents of this folder to the repository root.
    - Verify `repository.url` in `package.json` matches the public GitHub repo URL.
 2. **Configure npm Granular Access Token:**
    - Create an npm granular access token with publish permission for `n8n-nodes-the-face-report` and save it as GitHub Actions secret `NPM_TOKEN`.

@@ -7,7 +7,7 @@ import type {
 	INodeTypeDescription,
 	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError, NodeConnectionTypes } from 'n8n-workflow';
+import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 
 const BASE_URL = 'https://thefacereport.com/api/v1';
 
@@ -19,7 +19,7 @@ export class TheFaceReport implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
-		description: 'Fetch eyewear, hairstyle, beard, and proportion statistics from The Face Report public API',
+		description: 'Fetch eyewear, hairstyle and beard recommendations and face shape statistics from The Face Report public API',
 		defaults: {
 			name: 'The Face Report',
 		},
@@ -58,12 +58,12 @@ export class TheFaceReport implements INodeType {
 					},
 				},
 				options: [
+					{ name: 'Diamond', value: 'diamond' },
+					{ name: 'Heart', value: 'heart' },
+					{ name: 'Oblong', value: 'oblong' },
 					{ name: 'Oval', value: 'oval' },
 					{ name: 'Round', value: 'round' },
 					{ name: 'Square', value: 'square' },
-					{ name: 'Heart', value: 'heart' },
-					{ name: 'Diamond', value: 'diamond' },
-					{ name: 'Oblong', value: 'oblong' },
 				],
 				default: 'oval',
 				required: true,
@@ -124,7 +124,7 @@ export class TheFaceReport implements INodeType {
 						json: true,
 					};
 				} else {
-					throw new Error(`Unsupported operation: ${operation}`);
+					throw new NodeOperationError(this.getNode(), `Unsupported operation: ${operation}`, { itemIndex: i });
 				}
 
 				const response = (await this.helpers.httpRequest(requestOptions)) as IDataObject;
@@ -142,6 +142,9 @@ export class TheFaceReport implements INodeType {
 						pairedItem: { item: i },
 					});
 					continue;
+				}
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error.message, { itemIndex: i });
 				}
 				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
