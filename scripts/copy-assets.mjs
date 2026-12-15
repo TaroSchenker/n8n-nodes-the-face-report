@@ -8,6 +8,6 @@ const srcDir = path.join(root, 'nodes', 'TheFaceReport');
 const distDir = path.join(root, 'dist', 'nodes', 'TheFaceReport');
 
 mkdirSync(distDir, { recursive: true });
-for (const file of ['theFaceReport.svg', 'TheFaceReport.node.json']) {
+for (const file of ['theFaceReport.svg', 'theFaceReport.dark.svg', 'TheFaceReport.node.json']) {
 	copyFileSync(path.join(srcDir, file), path.join(distDir, file));
 }

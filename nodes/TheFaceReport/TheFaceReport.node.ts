@@ -15,7 +15,7 @@ export class TheFaceReport implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'The Face Report',
 		name: 'theFaceReport',
-		icon: 'file:theFaceReport.svg',
+		icon: { light: 'file:theFaceReport.svg', dark: 'file:theFaceReport.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"]}}',
@@ -85,6 +85,7 @@ export class TheFaceReport implements INodeType {
 					{ name: 'Beards', value: 'beards' },
 				],
 				default: 'all',
+				required: true,
 				description: 'Filter recommendations to a single style category or return all categories',
 			},
 		],

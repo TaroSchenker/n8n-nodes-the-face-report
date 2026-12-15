@@ -1,52 +1,100 @@
 # n8n-nodes-the-face-report
 
-Official n8n community node for [The Face Report](https://thefacereport.com/) public style guide and face shape statistics API.
+An n8n community node for [The Face Report](https://thefacereport.com/) public style guide and face shape statistics API.
 
-- **Zero runtime dependencies** (`dependencies: {}` - uses n8n's built-in `this.helpers.httpRequest` only)
-- **No API key required** - connects directly to The Face Report's public read-only JSON endpoints
+- **Zero runtime dependencies** (`dependencies: {}` — uses n8n's built-in `this.helpers.httpRequest` only)
+- **No API key required** — connects directly to The Face Report's public read-only JSON endpoints
 - **AI Agent ready** (`usableAsTool: true`)
 
 API documentation: [https://thefacereport.com/developers](https://thefacereport.com/developers)
+
+## Installation
+
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+
+1. Go to **Settings > Community Nodes** in your n8n instance.
+2. Select **Install**.
+3. Enter `n8n-nodes-the-face-report` in **Enter npm package name**.
+4. Confirm that you understand the risks of using unverified or community nodes and select **Install**.
+
+No credentials or API keys are required after installation.
 
 ## Operations
 
 ### 1. Get Style Recommendations
 Calls `GET https://thefacereport.com/api/v1/face-shape-styles?shape=<shape>&category=<category>`.
 
-- **Face Shape:** `oval`, `round`, `square`, `heart`, `diamond`, `oblong`
-- **Category:** `all` (default), `eyewear`, `hairstyles`, `beards`
+- **Face Shape** *(required)*: `oval`, `round`, `square`, `heart`, `diamond`, `oblong`
+- **Category** *(required)*: `all` (default), `eyewear`, `hairstyles`, `beards`
 - **Returns:** Shape description, published study share, canonical guide URL, and the requested recommendation sections (`eyewear`, `hairstyles`, `beards`).
 
 ### 2. Get Face Shape Statistics
 Calls `GET https://thefacereport.com/api/v1/face-shape-stats`.
 
-- **Returns:** Published aggregate face shape counts across all six shapes, total analyses denominator, dated study window, caveat note, and citation URL.
+- **Returns:** Published aggregate face shape counts across all six shapes (`2,048,842` analyses, 1 August to 31 October 2026), study window, caveat note, and citation URL.
 
-## Local Development & Verification
+## Example Usage
 
-```bash
-npm install
-npm run build
-npm test
-npm run test:live   # Also verifies live production responses from thefacereport.com
+### Example 1: Look Up Eyewear Recommendations for an Oval Face
+
+**Node configuration:**
+- **Operation:** `Get Style Recommendations`
+- **Face Shape:** `Oval`
+- **Category:** `Eyewear`
+
+**Sample output:**
+```json
+{
+  "shape": "oval",
+  "label": "Oval",
+  "description": "Balanced proportions with a slightly narrower forehead and jaw compared to cheekbones. Considered the most versatile face shape.",
+  "share": {
+    "percent": 49,
+    "analyses": 1003805
+  },
+  "guide": "https://thefacereport.com/guides/glasses-for-oval-face",
+  "eyewear": {
+    "best": ["Rectangular", "Aviator", "Cat-eye", "Round"],
+    "avoid": ["Oversized frames that swallow your balanced proportions"],
+    "why": "Balanced proportions carry almost any frame - pick for personality, keep the frame as wide as your face.",
+    "guide": "https://thefacereport.com/guides/glasses-for-oval-face"
+  }
+}
 ```
 
-## Publishing & n8n Verified Community Node Submission Steps
+### Example 2: Retrieve Published Face Shape Distribution Statistics
 
-To list `n8n-nodes-the-face-report` on `n8n.io/integrations`:
+**Node configuration:**
+- **Operation:** `Get Face Shape Statistics`
 
-1. **Create Public GitHub Repository:**
-   - Create a dedicated public repository (for example `https://github.com/TaroSchenker/n8n-nodes-the-face-report`) and copy the contents of this folder to the repository root.
-   - Verify `repository.url` in `package.json` matches the public GitHub repo URL.
-2. **Configure npm Granular Access Token:**
-   - Create an npm granular access token with publish permission for `n8n-nodes-the-face-report` and save it as GitHub Actions secret `NPM_TOKEN`.
-3. **Publish with npm Provenance:**
-   - Create a GitHub Release (`v1.0.0`) or manually run the **Publish n8n Community Node** workflow (`.github/workflows/publish.yml`).
-   - Confirm the package appears on `https://www.npmjs.com/package/n8n-nodes-the-face-report` with the verified **Provenance** badge, `dependencies: {}`, and `homepage: https://thefacereport.com/developers`.
-4. **Submit to n8n Creator Portal:**
-   - Open [https://creators.n8n.io/nodes](https://creators.n8n.io/nodes) and submit package name `n8n-nodes-the-face-report`.
-   - Confirm automated compliance checks pass (MIT license, zero runtime dependencies, `n8n-community-node-package` keyword, built-in `httpRequest`, npm provenance).
-   - Once approved, verify the auto-generated integration page at `https://n8n.io/integrations/the-face-report/`.
+**Sample output:**
+```json
+{
+  "totalAnalyses": 2048842,
+  "from": "2026-08-01",
+  "to": "2026-10-31",
+  "range": "1 August to 31 October 2026",
+  "source": "https://thefacereport.com/guides/face-shape-statistics",
+  "shapes": [
+    { "shape": "oval", "label": "Oval", "percent": 49, "analyses": 1003805 },
+    { "shape": "oblong", "label": "Oblong", "percent": 14.5, "analyses": 296546 },
+    { "shape": "square", "label": "Square", "percent": 14.3, "analyses": 291996 },
+    { "shape": "round", "label": "Round", "percent": 9.9, "analyses": 203369 },
+    { "shape": "heart", "label": "Heart", "percent": 6.9, "analyses": 142197 },
+    { "shape": "diamond", "label": "Diamond", "percent": 5.4, "analyses": 110929 }
+  ]
+}
+```
+
+## Compatibility
+
+Tested with n8n v1.x+ (`n8nNodesApiVersion: 1`, Node.js >= 18.17.0).
+
+## Resources
+
+- [The Face Report Developer Docs](https://thefacereport.com/developers)
+- [Face Shape Statistics Study](https://thefacereport.com/guides/face-shape-statistics)
+- [Eyewear by Face Shape Guide](https://thefacereport.com/guides/glasses-for-face-shape)
 
 ## License
 
